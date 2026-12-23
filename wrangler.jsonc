@@ -7,6 +7,10 @@
     { "pattern": "plusplus.fit", "custom_domain": true },
     { "pattern": "www.plusplus.fit", "custom_domain": true }
   ],
+  // Pull requests build with `wrangler preview`, which needs a previews block, even an empty one.
+  // Their URLs are on workers.dev.
+  "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash"
