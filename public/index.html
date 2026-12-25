@@ -48,13 +48,13 @@
       <p class="count">Set 1 of 3</p>
       <h2>Write it.</h2>
       <p class="say">Pick from 69 exercises, or make your own. Give each one its sets, reps or time, weight, and rest.</p>
-      <p class="say">Going 12, 10, 8? Every set can have its own numbers. Join two exercises and they’re a superset. Tell it what’s in your garage and you’ll only see exercises you can do there.</p>
+      <p class="say">Going 12, 10, 8? Every set can have its own numbers. Join two exercises and they’re a superset. Filter the list by the equipment in your garage, and leave out the rest.</p>
     </div>
-    <div class="shots">
+    <div class="shots two">
       <img src="/shots/plan.webp" width="1170" height="1731" loading="lazy" alt="A new workout with five exercises in a line: pull-up, dumbbell bench press, push-up, kneeling hip flexor stretch, and farmer’s carry. Each shows its sets and reps or time. Tags say it needs dumbbells, a bench, and a pull-up bar. The button reads Start.">
       <div>
         <img src="/shots/each-set.webp" width="1170" height="865" loading="lazy" alt="The reps for one exercise, set to Variable: 12 in set 1, 10 in set 2, 8 in set 3, each with a minus and a plus button.">
-        <img src="/shots/superset.webp" width="1170" height="740" loading="lazy" alt="Goblet squat and push-up joined by a loop, which makes them a superset.">
+        <img src="/shots/superset.webp" width="1170" height="400" loading="lazy" alt="Goblet squat and push-up joined by a loop, which makes them a superset.">
       </div>
     </div>
   </section>
@@ -67,7 +67,7 @@
       <p class="say">The set you’re on fills the screen, in numbers you can read with the phone on the floor.</p>
       <p class="say">One big button is always the next thing to do. Press Log set and your rest starts counting. Skip it, or take 15 more seconds. Got four instead of five? Change the number.</p>
     </div>
-    <div class="shots one">
+    <div class="shots">
       <img src="/shots/rest.webp" width="1170" height="1441" loading="lazy" alt="Resting after set 1 of 3 of dumbbell bench press. The time left, 1:02, fills the width of the screen. The buttons read Skip rest, filling with purple as the rest runs out, and plus 15 seconds.">
     </div>
   </section>
@@ -80,7 +80,7 @@
       <p class="say">When you finish, each exercise shows what you did, what you planned, and the change since last time.</p>
       <p class="say">Did more than you planned? Make it next time’s plan with a tap. Did less? That’s fine too. Log keeps every workout, back to your first.</p>
     </div>
-    <div class="shots">
+    <div class="shots two">
       <img src="/shots/finished.webp" width="1170" height="1301" loading="lazy" alt="A finished workout: 42 minutes, 9 sets, 3 exercises. Barbell bench press is up 10 pounds since last time, with 45 planned and 55 done. Pull-ups are down 2.">
       <img src="/shots/log.webp" width="1170" height="870" loading="lazy" alt="Four weeks of a calendar in Log, with the five days that had a workout filled in purple.">
     </div>
@@ -106,7 +106,7 @@
     <div><dt>Will it tell me what to lift?</dt><dd>No. There’s no coach and no program. You write the workout, and you change it when you want to.</dd></div>
     <div><dt>Can it bring in my old log?</dt><dd>No. It can’t import from another app, and it doesn’t sync between iPhones. If you need either one, this isn’t the app for you today.</dd></div>
     <div><dt>Pounds or kilograms?</dt><dd>Either. You can also set one piece of equipment to its own, for the kettlebell that only came in kilos.</dd></div>
-    <div><dt>Does it work with Apple Health?</dt><dd>If you allow it, each workout you finish is saved there. <a href="/privacy/">What it reads and saves</a> is short.</dd></div>
+    <div><dt>Does it work with Apple Health?</dt><dd>If you allow it, each workout you finish is saved there. The Apple Watch app needs it on to run a workout. <a href="/privacy/">What it reads and saves</a> is short.</dd></div>
     <div><dt>What do I need?</dt><dd>An iPhone with iOS 27. An Apple Watch is optional, and needs watchOS 27.</dd></div>
   </dl>
 </section>
@@ -156,7 +156,7 @@
 
     <li><a href="/privacy/">Privacy</a></li>
   </ul>
-  <p>The app’s pictures are its own screens. The phone around the first one is drawn.</p>
+  <p>The pictures are the app’s own screens. The phone and Watch around them are drawn.</p>
 </div></footer>
 <script>
 // you++ runs. Without this script it is only a line of code.
@@ -165,7 +165,7 @@
   var key = document.createElement('button');
   key.type = 'button';
   key.innerHTML = 'you<b>++</b>';
-  key.setAttribute('aria-label', 'Run you plus plus');
+  key.setAttribute('aria-label', 'you++, add one');
   key.addEventListener('click', function () { level += 1; out.textContent = '// you.level is ' + level; });
   line.replaceWith(key);
   out.textContent = '// Go on, press it.';
