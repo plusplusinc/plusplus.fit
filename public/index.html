@@ -3,80 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PlusPlus (++): a workout tracker for incrementing yourself</title>
-  <meta name="description" content="PlusPlus is an iPhone workout tracker for incrementing yourself. In TestFlight now: email dave@dav.ec to join.">
+  <title>PlusPlus: a workout tracker for lifting at home</title>
+  <meta name="description" content="You write the workout. PlusPlus counts the sets and times the rest, on iPhone and Apple Watch. No account. Free while it's in beta.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#181715">
+  <meta name="theme-color" content="#201f1d">
   <link rel="canonical" href="https://plusplus.fit/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PlusPlus">
-  <meta property="og:title" content="PlusPlus (++): a workout tracker for incrementing yourself">
-  <meta property="og:description" content="PlusPlus is an iPhone workout tracker for incrementing yourself. In TestFlight now: email dave@dav.ec to join.">
+  <meta property="og:title" content="PlusPlus: a workout tracker for lifting at home">
+  <meta property="og:description" content="You write the workout. PlusPlus counts the sets and times the rest, on iPhone and Apple Watch.">
   <meta property="og:url" content="https://plusplus.fit/">
   <meta property="og:image" content="https://plusplus.fit/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The green ++ mark above the name PlusPlus and the line: A workout tracker for incrementing yourself.">
+  <meta property="og:image:alt" content="You write the workout. It counts the sets. Beside it, the app on the second set of a dumbbell bench press: 10 reps, 25 pounds a side.">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://plusplus.fit/#site","url":"https://plusplus.fit/","name":"PlusPlus","alternateName":"++","description":"A workout tracker for incrementing yourself.","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://plusplus.fit/#app","name":"PlusPlus","alternateName":"++","url":"https://plusplus.fit/","description":"A workout tracker for incrementing yourself. In beta on TestFlight.","applicationCategory":"HealthApplication","operatingSystem":"iOS"},{"@type":"WebPage","@id":"https://plusplus.fit/#page","url":"https://plusplus.fit/","name":"PlusPlus (++): a workout tracker for incrementing yourself","isPartOf":{"@id":"https://plusplus.fit/#site"},"about":{"@id":"https://plusplus.fit/#app"},"inLanguage":"en"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://plusplus.fit/#site","url":"https://plusplus.fit/","name":"PlusPlus","alternateName":"++","description":"A workout tracker for iPhone and Apple Watch.","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://plusplus.fit/#app","name":"PlusPlus","alternateName":"++","url":"https://plusplus.fit/","description":"A workout tracker for people who lift at home and write their own workouts. In beta on TestFlight.","applicationCategory":"HealthApplication","operatingSystem":"iOS 27, watchOS 27"},{"@type":"WebPage","@id":"https://plusplus.fit/#page","url":"https://plusplus.fit/","name":"PlusPlus: a workout tracker for lifting at home","isPartOf":{"@id":"https://plusplus.fit/#site"},"about":{"@id":"https://plusplus.fit/#app"},"inLanguage":"en"}]}</script>
   <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='72' text-anchor='middle' font-size='68' font-family='ui-monospace,Menlo,monospace' font-weight='bold' letter-spacing='-6' fill='%2346d17c'>++</text></svg>">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
-<header class="top">
-  <nav class="tabs" aria-label="Files">
-    <a class="tab on" href="/" data-tab="swift" aria-current="page"><b aria-hidden="true">++</b>PlusPlus.swift</a>
-    <a class="tab" href="/privacy/" data-tab="privacy">Privacy.md</a>
-  </nav>
-  <div class="crumbs" aria-hidden="true">plusplus.fit<i>›</i><span id="crumb">PlusPlus.swift</span></div>
-</header>
-<main>
-<h1 class="sr">PlusPlus: a workout tracker for incrementing yourself</h1>
-<ol class="code" id="pane-swift" aria-label="PlusPlus.swift">
-<li><span class="line"><span class="c">// PlusPlus</span></span></li>
-<li><span class="line"><span class="c">// A workout tracker for</span></span></li>
-<li><span class="line"><span class="c">// incrementing yourself.</span></span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line"><span class="k">postfix operator</span> <span class="g">++</span></span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line"><span class="k">postfix func</span> <span class="g">++</span> (n: <span class="k">inout</span> <span class="t">Int</span>) {</span></li>
-<li class="in"><span class="line">    n <span class="g">+=</span> 1</span></li>
-<li><span class="line">}</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line"><span class="k">postfix func</span> <span class="g">++</span> (you: <span class="k">inout</span> <span class="t">Human</span>) {</span></li>
-<li class="in"><span class="line">    you.level<span class="g">++</span></span></li>
-<li><span class="line">}</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li class="cur"><span class="line">you<span class="g">++</span></span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line"><span class="c">// Email <a href="mailto:dave@dav.ec?subject=PlusPlus%20TestFlight">dave@dav.ec</a> to join</span></span></li>
-<li><span class="line"><span class="c">// the TestFlight.</span></span></li>
-</ol>
-<ol class="code md" id="pane-privacy" aria-label="Privacy.md" hidden>
-<li class="cur"><span class="line h" role="heading" aria-level="2"><i aria-hidden="true">#</i> Privacy</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line h" role="heading" aria-level="3"><i aria-hidden="true">##</i> The app</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">PlusPlus has no accounts and collects nothing about you. Your workouts are saved on your iPhone, and shared with your Apple Watch while one is running. They are never sent to us or anyone else.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">If you allow it, PlusPlus saves each workout you finish to Apple Health: its type, when it started and ended, and any pauses. If you allow it on your Apple Watch, PlusPlus reads your heart rate during a workout to show it to you, and does not keep it. None of this is shared or used for advertising. To stop either, open Health, tap your picture, then Privacy, Apps, PlusPlus.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">Deleting a workout from Log also removes it from Apple Health. Deleting the app deletes everything it stored. Workouts already saved to Apple Health stay there until you delete them in Health.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">The beta is distributed through TestFlight, so Apple shares crash reports and any feedback you choose to send with the developer.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line h" role="heading" aria-level="3"><i aria-hidden="true">##</i> This site</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">plusplus.fit is a static page. It sets no cookies and runs no analytics.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line h" role="heading" aria-level="3"><i aria-hidden="true">##</i> Contact</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line">Questions? Email <a href="mailto:dave@dav.ec">dave@dav.ec</a>.</span></li>
-<li aria-hidden="true"><span class="line"> </span></li>
-<li><span class="line c">Last updated December 23, 2026</span></li>
-</ol>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/" aria-current="page"><b aria-hidden="true">++</b>PlusPlus</a>
+  <a class="key small" href="/#get">Join the beta</a>
+</div></header>
+
+<main id="main" class="home">
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1><span>You write the workout.</span> <span>It counts the sets.</span></h1>
+    <p class="lede">PlusPlus is a workout tracker for iPhone and Apple Watch. It’s made for lifting at home, with a plan of your own.</p>
+    <a class="key" href="#get">Join the beta</a>
+    <p class="fine">Free while it’s in beta. No account. Needs iOS 27.</p>
+  </div>
+  <div class="phone"><img src="/shots/set.webp" width="1170" height="1500" fetchpriority="high" alt="The app in the middle of a workout. Dumbbell bench press, set 2 of 3: 10 reps, 25 pounds a side, in very large numbers. A note says Seat on 4. Next is a 2 minute rest, then push-ups. One wide button reads Log set."></div>
+</div></section>
+
+<div class="sets wrap">
+  <section class="set">
+    <div class="words">
+      <div class="bars" aria-hidden="true"><i class="n"></i><i></i><i></i></div>
+      <p class="count">Set 1 of 3</p>
+      <h2>Write it.</h2>
+      <p class="say">Pick from 69 exercises, or make your own. Give each one its sets, reps or time, weight, and rest.</p>
+      <p class="say">Going 12, 10, 8? Every set can have its own numbers. Join two exercises and they’re a superset. Filter the list by the equipment in your garage, and leave out the rest.</p>
+    </div>
+    <div class="shots two">
+      <img src="/shots/plan.webp" width="1170" height="1731" loading="lazy" alt="A new workout with five exercises in a line: pull-up, dumbbell bench press, push-up, kneeling hip flexor stretch, and farmer’s carry. Each shows its sets and reps or time. Tags say it needs dumbbells, a bench, and a pull-up bar. The button reads Start.">
+      <div>
+        <img src="/shots/each-set.webp" width="1170" height="865" loading="lazy" alt="The reps for one exercise, set to Variable: 12 in set 1, 10 in set 2, 8 in set 3, each with a minus and a plus button.">
+        <img src="/shots/superset.webp" width="1170" height="400" loading="lazy" alt="Goblet squat and push-up joined by a loop, which makes them a superset.">
+      </div>
+    </div>
+  </section>
+
+  <section class="set">
+    <div class="words">
+      <div class="bars" aria-hidden="true"><i class="d"></i><i class="n"></i><i></i></div>
+      <p class="count">Set 2 of 3</p>
+      <h2>Lift it.</h2>
+      <p class="say">The set you’re on fills the screen, in numbers you can read with the phone on the floor.</p>
+      <p class="say">One big button is always the next thing to do. Press Log set and your rest starts counting. Skip it, or take 15 more seconds. Got four instead of five? Change the number.</p>
+    </div>
+    <div class="shots">
+      <img src="/shots/rest.webp" width="1170" height="1441" loading="lazy" alt="Resting after set 1 of 3 of dumbbell bench press. The time left, 1:02, fills the width of the screen. The buttons read Skip rest, filling with purple as the rest runs out, and plus 15 seconds.">
+    </div>
+  </section>
+
+  <section class="set">
+    <div class="words">
+      <div class="bars" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="n"></i></div>
+      <p class="count">Last set</p>
+      <h2>See what went up.</h2>
+      <p class="say">When you finish, each exercise shows what you did, what you planned, and the change since last time.</p>
+      <p class="say">Did more than you planned? Make it next time’s plan with a tap. Did less? That’s fine too. Log keeps every workout, back to your first.</p>
+    </div>
+    <div class="shots two">
+      <img src="/shots/finished.webp" width="1170" height="1301" loading="lazy" alt="A finished workout: 42 minutes, 9 sets, 3 exercises. Barbell bench press is up 10 pounds since last time, with 45 planned and 55 done. Pull-ups are down 2.">
+      <img src="/shots/log.webp" width="1170" height="870" loading="lazy" alt="Four weeks of a calendar in Log, with the five days that had a workout filled in purple.">
+    </div>
+  </section>
+</div>
+
+<section class="watch"><div class="wrap">
+  <div>
+    <h2>Leave the phone on the bench.</h2>
+    <p class="say">Press Start on your iPhone and the workout opens on your Apple Watch. Log the set from your wrist. Turn the crown to change the reps or the weight.</p>
+    <p class="say">It shows your heart rate, and taps your wrist when rest is over. No Watch? The iPhone does it all by itself.</p>
+  </div>
+  <div class="faces">
+    <img src="/shots/watch-set.webp" width="492" height="600" loading="lazy" alt="Apple Watch on set 1 of 3 of bench press: 5 reps, 45 pounds, heart rate 124, and a Log set button.">
+    <img src="/shots/watch-rest.webp" width="492" height="600" loading="lazy" alt="Apple Watch resting, with 0:28 left, heart rate 124, and buttons for Skip and plus 15.">
+  </div>
+</div></section>
+
+<section class="facts wrap">
+  <h2>Before you ask.</h2>
+  <dl>
+    <div><dt>Do I need an account?</dt><dd>No. There’s nothing to sign up for. Your workouts are saved on your iPhone.</dd></div>
+    <div><dt>Will it tell me what to lift?</dt><dd>No. There’s no coach and no program. You write the workout, and you change it when you want to.</dd></div>
+    <div><dt>Can it bring in my old log?</dt><dd>No. It can’t import from another app, and it doesn’t sync between iPhones. If you need either one, this isn’t the app for you today.</dd></div>
+    <div><dt>Pounds or kilograms?</dt><dd>Either. You can also set one piece of equipment to its own, for the kettlebell that only came in kilos.</dd></div>
+    <div><dt>Does it work with Apple Health?</dt><dd>If you allow it, each workout you finish is saved there. The Apple Watch app needs it on to run a workout. <a href="/privacy/">What it reads and saves</a> is short.</dd></div>
+    <div><dt>What do I need?</dt><dd>An iPhone with iOS 27. An Apple Watch is optional, and needs watchOS 27.</dd></div>
+  </dl>
+</section>
+
+<section class="why"><div class="wrap">
+  <div>
+    <h2>Why ++?</h2>
+    <p class="say">In code, <span class="num up">++</span> means add one. One more rep. A little more weight. That’s all of lifting, really.</p>
+    <p class="say">You don’t need to know any code to use it. The joke was just sitting there.</p>
+  </div>
+  <div class="file">
+    <p class="name num">PlusPlus.swift</p>
+<pre tabindex="0" role="region" aria-label="PlusPlus.swift, a short piece of code"><span class="k">postfix operator</span> <span class="g">++</span>
+
+<span class="k">postfix func</span> <span class="g">++</span> (you: <span class="k">inout</span> <span class="t">Human</span>) {
+    you.level <span class="g">+=</span> 1
+}
+
+<span id="you">you<span class="g">++</span></span>
+<span class="c" id="level" role="status"></span></pre>
+  </div>
+</div></section>
+
+<!-- THE WAY IN. Every "Join the beta" button on the site comes to this block and nowhere else.
+     When PlusPlus is in the App Store: put the store link on the key below, replace the steps,
+     and change the words on the header's key. -->
+<section class="get wrap" id="get">
+  <h2>Join the beta.</h2>
+  <ol>
+    <li><span>Email <a href="mailto:dave@dav.ec?subject=PlusPlus%20TestFlight">dave@dav.ec</a> and say you’d like to try it.</span></li>
+    <li><span>You’ll get an invite to TestFlight, Apple’s free app for trying apps early.</span></li>
+    <li><span>Install PlusPlus, and write your first workout.</span></li>
+  </ol>
+  <a class="key" href="mailto:dave@dav.ec?subject=PlusPlus%20TestFlight">Email for an invite</a>
+</section>
 </main>
-<div class="status" aria-hidden="true"><span id="pos">15:6</span><span id="lang">Swift</span></div>
-<script src="/editor.js"></script>
+
+<footer class="site"><div class="wrap">
+  <ul>
+    <!-- slot: demo -->
+
+    <!-- slot: compare -->
+
+    <!-- slot: tools -->
+
+    <!-- slot: help -->
+
+    <li><a href="/privacy/">Privacy</a></li>
+  </ul>
+  <p>The pictures are the app’s own screens, with example workouts. The phone and Watch around them are drawn.</p>
+</div></footer>
+<script>
+// you++ runs. Without this script it is only a line of code.
+(function () {
+  var line = document.getElementById('you'), out = document.getElementById('level'), level = 0;
+  var key = document.createElement('button');
+  key.type = 'button';
+  key.innerHTML = 'you<b>++</b>';
+  key.setAttribute('aria-label', 'you++, add one');
+  key.addEventListener('click', function () { level += 1; out.textContent = '// you.level is ' + level; });
+  line.replaceWith(key);
+  out.textContent = '// Go on, press it.';
+})();
+</script>
 </body>
 </html>
