@@ -1,0 +1,216 @@
+/* The playable demo: one short workout, drawn as the iPhone app draws it.
+   demo.js loads this into the demo's shadow root, so it styles nothing else.
+   Colors, sizes, and timings are the app's (DesignSystem's tokens and SetMotion). */
+
+.ppd {
+  --bg: #201f1d;
+  --surface: #2a2925;
+  --pill: #34322d;
+  --well: #181715;
+  --text: #f0ede6;
+  --text-2: #9d9b96;
+  --rail: #7e7c76;
+  --ledge: #4e4b43;
+  --line: #45443f;
+  --accent: #46d17c;
+  --done: #b08cf0;
+  --less: #e9c46a;
+  --on-key: #161616;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --shift: 0.45s cubic-bezier(0.6, 0, 0.1, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font: 400 1.0625rem/1.25 system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+:where(.ppd) *, :where(.ppd) *::before, :where(.ppd) *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:where(.ppd) :is(ol, ul) { list-style: none; }
+:where(.ppd) button { appearance: none; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.ppd :focus-visible { outline: 3px solid var(--done); outline-offset: 3px; border-radius: 6px; }
+.ppd [tabindex="-1"]:focus { outline: none; }
+.ppd [hidden] { display: none !important; }
+.ppd .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ppd .m { font-family: var(--mono); font-variant-ligatures: none; }
+
+/* A part that opens and closes in height. Closed, nothing in it can be reached. */
+.ppd .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows var(--shift), opacity 0.09s linear, visibility 0s 0.45s; }
+.ppd .fold > * { min-height: 0; overflow: hidden; }
+.ppd .fold.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows var(--shift), opacity 0.2s linear 0.2s, visibility 0s; }
+
+/* The workout screen. */
+.ppd-workout { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.ppd-bar { display: flex; justify-content: flex-end; flex: none; padding: 10px 16px 0; min-height: 54px; }
+.ppd-time { height: 44px; padding: 0 18px; display: flex; align-items: center; border-radius: 22px; background: rgb(255 255 255 / 0.11); box-shadow: inset 0 0 0 0.75px rgb(255 255 255 / 0.16); font: 600 1.0625rem var(--mono); opacity: 0; transition: opacity 0.2s; }
+.ppd-time.on { opacity: 1; }
+.ppd-scroll { position: relative; flex: 1; min-height: 0; overflow: hidden auto; padding: 8px 16px 24px; }
+.ppd-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+.ppd-title { flex: 1; font: 700 1.5rem/1.34 var(--mono); }
+.ppd-title i { font-style: normal; color: var(--rail); }
+.ppd-length { color: var(--text-2); }
+
+/* The rail: a line from each row's node to the next, and a loop round a superset. */
+.ppd-rail { position: relative; }
+.ppd-row { --ny: 18px; position: relative; padding: 8px 0 21px 48px; transition: padding var(--shift); }
+.ppd-row.current { --ny: 25px; }
+.ppd-row.last { padding-bottom: 8px; }
+.ppd-row::before { content: ""; position: absolute; left: 25px; top: var(--ny); bottom: -18px; width: 2px; background: var(--rail); }
+.ppd-row.last::before { display: none; }
+.ppd-node { position: absolute; z-index: 1; left: 26px; top: var(--ny); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--rail); transition: top var(--shift), width 0.15s, height 0.15s, margin 0.15s, background-color 0.15s; }
+.ppd-row.done .ppd-node { background: var(--done); }
+.ppd-node.here { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--accent) !important; }
+.ppd-loop { position: absolute; left: 13px; top: var(--ny); bottom: calc(-1 * var(--ny2, 18px)); width: 13px; border: 2px solid var(--rail); border-right: 0; border-radius: 8px 0 0 8px; transition: top var(--shift), bottom var(--shift); }
+.ppd-loop::after { content: ""; position: absolute; left: -7px; top: calc(50% - 7px); width: 12px; height: 11px; background: linear-gradient(var(--rail), var(--rail)) 5px 0 / 2px 0 no-repeat, var(--bg); }
+.ppd-loop::before { content: ""; position: absolute; z-index: 1; left: -5px; top: calc(50% - 4px); border: 4px solid transparent; border-top: 0; border-bottom: 7px solid var(--rail); }
+.ppd-pulse { position: absolute; z-index: 2; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); pointer-events: none; }
+
+.ppd-name { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; transition: font-size var(--shift), color 0.2s; }
+.ppd-row.up .ppd-name { font-size: 1.375rem; }
+.ppd-row.current .ppd-name { font-size: 1.75rem; }
+.ppd-row.done .ppd-name { color: var(--text-2); }
+.ppd-detail { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 2px; font-size: 0.9375rem; color: var(--text-2); }
+.ppd-detail .m { font-size: 0.875rem; }
+.ppd-bars { display: flex; gap: 3px; }
+.ppd-bars i { width: 9px; height: 5px; border-radius: 1.5px; background: var(--rail); }
+.ppd-bars i.on { background: var(--done); }
+
+/* The current exercise: its sets, then the numbers of the one it is on. */
+.ppd-sets { display: flex; gap: 4px; padding-top: 4px; }
+.ppd-sets li { flex: 1; }
+.ppd-sets button { display: block; width: 100%; padding: 7px 0 6px; font: 500 0.9375rem/1.2 var(--mono); color: var(--text-2); }
+.ppd-sets button::before { content: ""; display: block; height: 4px; margin-bottom: 7px; border-radius: 2px; background: var(--rail); transition: background-color 0.2s; }
+.ppd-sets .now button::before { background: var(--accent); }
+.ppd-sets .in button::before { background: var(--done); }
+.ppd-sets .in button { color: var(--done); }
+.ppd-slot { display: grid; padding: 12px 0 8px; }
+.ppd-slot > * { grid-area: 1 / 1; min-width: 0; }
+.ppd-figs, .ppd-wait { transition: opacity 0.12s linear, transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s 0.3s; }
+.ppd-slot [data-off] { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.ppd-slot > :not([data-off]) { transition: opacity 0.18s linear 0.12s, transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s; }
+/* Room at the sides for a focus ring, which the fold would clip. */
+.ppd [data-room] > div { margin-inline: -6px; padding-inline: 6px; }
+.ppd .ppd-fig:focus-visible, .ppd .ppd-sets button:focus-visible { outline-offset: 1px; }
+.ppd-pair { display: flex; }
+.ppd-fig { flex: 1; min-width: 0; }
+/* A figure is 76 px where it fits its half, and smaller when a long number would not. */
+.ppd-num { display: flex; align-items: center; gap: 7px; height: min(4.75rem, calc((50cqw - 58px) / 1.22)); font: 700 min(4.75rem, calc((50cqw - 58px) / var(--n, 2) / 0.61))/1 var(--mono); letter-spacing: -0.02em; }
+.ppd-num svg { flex: none; width: 19px; height: 28px; color: var(--rail); }
+.ppd-unit { display: block; color: var(--text-2); }
+.ppd-next { min-height: 1.6em; padding-top: 8px; font: 500 0.9375rem/1.2 var(--mono); }
+.ppd-next span { color: var(--text-2); }
+.ppd-word { color: var(--text-2); }
+.ppd-count { font: 700 min(4.75rem, 25cqw)/1.05 var(--mono); letter-spacing: -0.02em; }
+
+/* A number whose digits roll. */
+.ppd-roll { display: inline-flex; overflow: hidden; }
+.ppd-roll > span { position: relative; display: inline-block; white-space: pre; }
+.ppd-roll > span > i { position: absolute; left: 0; top: 0; font-style: normal; }
+
+/* The rest between two exercises, a stop on the rail. */
+.ppd .ppd-stop { position: relative; visibility: visible; opacity: 1; }
+.ppd-stop > div { opacity: 0; transition: opacity 0.09s linear; }
+.ppd-stop.open > div { opacity: 1; transition: opacity 0.2s linear 0.2s; }
+.ppd-stop::before { content: ""; position: absolute; left: 25px; top: 0; bottom: -18px; width: 2px; background: var(--rail); }
+.ppd-stop:not(.open)::before { bottom: 0; }
+.ppd-stop .ppd-node { top: 18px; opacity: 0; }
+.ppd-stop .ppd-node.here { opacity: 1; }
+.ppd-stop .in { padding: 8px 0 18px 48px; }
+.ppd-stop .ppd-word { color: var(--text); font-weight: 600; line-height: 1.2; }
+
+/* The keys. A key's face goes down onto its ledge, which stays where it is. */
+.ppd-keys { position: relative; flex: none; overflow: hidden; padding: 8px 21px max(17px, env(safe-area-inset-bottom, 0px)); min-height: 87px; }
+.ppd-keyrow { display: flex; gap: 8px; transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.ppd-keyrow.away { transform: translateY(96px); visibility: hidden; transition: transform 0.2s ease-in, visibility 0s 0.2s; }
+.ppd .ppd-key { position: relative; display: block; flex: 1; min-width: 0; padding-bottom: 4px; border-radius: 31px; text-align: center; text-decoration: none; font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--on-key); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.ppd .ppd-key:focus-visible { border-radius: 31px; }
+.ppd-key::before { content: ""; position: absolute; inset: 4px 0 0; border-radius: 29px; background: var(--ledge); }
+.ppd-face { position: relative; display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 20px; border-radius: 29px; overflow: hidden; background: var(--text); transition: transform 0.06s ease-out; }
+.ppd-key.down .ppd-face { transform: translateY(4px); }
+.ppd-face svg { width: 17px; height: 19px; margin-right: 9px; }
+.ppd-key.gray { color: var(--text); }
+.ppd-key.gray::before { background: var(--well); }
+.ppd-key.gray .ppd-face { background: var(--pill); }
+.ppd .ppd-key.plus { flex: 0 0 112px; }
+.ppd-key.plus .ppd-face { padding: 10px 8px; }
+/* Skip rest fills as the rest runs, its label dark over the purple and light over the gray. */
+.ppd-fill { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: var(--done); color: var(--on-key); clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0); }
+.ppd-key.gray .ppd-fill { display: flex; }
+
+.ppd-burst { position: absolute; z-index: 3; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; gap: 4px; font: 700 1.75rem/1 var(--mono); color: var(--accent); pointer-events: none; }
+.ppd-burst i { font-style: normal; opacity: 0; }
+
+/* One set's own sheet. */
+.ppd-scrim { position: absolute; z-index: 5; inset: 0; background: rgb(0 0 0 / 0.5); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
+.ppd-sheet { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 96%; overflow: hidden auto; padding: 14px 16px max(22px, env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--bg); box-shadow: 0 -0.75px 0 rgb(255 255 255 / 0.16); transform: translateY(102%); visibility: hidden; transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s 0.35s; }
+.ppd.sheeted .ppd-scrim { opacity: 1; visibility: visible; transition: opacity 0.25s; }
+.ppd.sheeted .ppd-sheet { transform: none; visibility: visible; transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.ppd-sheethead { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 12px; font-weight: 600; }
+.ppd .ppd-close { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: rgb(255 255 255 / 0.11); box-shadow: inset 0 0 0 0.75px rgb(255 255 255 / 0.16); }
+.ppd .ppd-close:focus-visible { border-radius: 22px; }
+.ppd-close svg { width: 16px; height: 16px; }
+.ppd-card { margin-bottom: 8px; border-radius: 19px; background: var(--surface); overflow: hidden; }
+.ppd .ppd-cardtop { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; padding: 0 16px; font-weight: 600; }
+.ppd .ppd-cardtop:focus-visible { outline-offset: -4px; border-radius: 19px; }
+.ppd-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 8px 8px; }
+.ppd .ppd-step { height: 60px; border-radius: 11px; background: var(--bg); text-align: center; font: 600 1.5rem var(--mono); }
+.ppd .ppd-step:active { background: var(--pill); }
+.ppd .ppd-step:focus-visible { outline-offset: -3px; border-radius: 11px; }
+.ppd-ruler { position: relative; margin-bottom: 8px; }
+.ppd-ruler::after { content: ""; position: absolute; left: 50%; top: 2px; width: 2.5px; height: 26px; margin-left: -1.25px; border-radius: 2px; background: var(--text); pointer-events: none; }
+.ppd .ppd-dial { overflow: auto hidden; scrollbar-width: none; cursor: grab; touch-action: pan-x; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ppd .ppd-dial:focus-visible { outline: none; }
+.ppd-ruler:has(:focus-visible) { outline: 3px solid var(--done); outline-offset: -3px; border-radius: 11px; }
+.ppd-dial::-webkit-scrollbar { display: none; }
+.ppd-ticks { position: relative; height: 50px; margin: 0 50%; }
+.ppd-ticks::before { content: ""; position: absolute; left: -0.5px; right: -0.5px; top: 2px; height: 24px; background:
+  repeating-linear-gradient(90deg, var(--text-2) 0 1px, transparent 1px 80px) 0 0 / 100% 24px no-repeat,
+  repeating-linear-gradient(90deg, var(--rail) 0 1px, transparent 1px 40px) 0 0 / 100% 16px no-repeat,
+  repeating-linear-gradient(90deg, #5c5a54 0 1px, transparent 1px 8px) 0 0 / 100% 10px no-repeat; }
+.ppd-ticks span { position: absolute; top: 31px; width: 60px; margin-left: -30px; text-align: center; font: 400 0.8125rem/1.2 var(--mono); color: var(--text-2); }
+.ppd-say { padding: 6px 8px 0; font-size: 0.8125rem; color: var(--text-2); text-align: center; }
+
+/* The finished workout, and the card after it. */
+.ppd-finished, .ppd-end { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); animation: ppd-in 0.2s; }
+@keyframes ppd-in { from { opacity: 0; } }
+.ppd-page { flex: 1; min-height: 0; overflow: hidden auto; padding: 40px 16px 24px; }
+.ppd-when { margin-top: 4px; font-size: 0.9375rem; color: var(--text-2); }
+.ppd-totals { display: flex; margin: 26px 0 34px; }
+.ppd-totals > div { flex: 0 0 38%; font-size: 0.8125rem; color: var(--text-2); }
+.ppd-totals b { display: block; font: 700 2.125rem/1.2 var(--mono); color: var(--text); }
+.ppd-totals .in b { color: var(--done); }
+.ppd-sub { padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 1.25rem; font-weight: 600; }
+.ppd-sub span { font-size: 0.9375rem; font-weight: 400; color: var(--text-2); }
+.ppd-did li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; color: var(--text-2); }
+.ppd-did h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 1.0625rem; font-weight: 600; color: var(--text); }
+.ppd-did h3 span { flex: none; font-size: 0.9375rem; font-weight: 400; color: var(--text-2); }
+.ppd-did p { padding-top: 3px; }
+.ppd-did .in { color: var(--done); }
+.ppd-more { color: var(--accent); }
+.ppd-less { color: var(--less); }
+.ppd-end .ppd-page { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px 24px; }
+.ppd-mark { font: 700 2.5rem/1 var(--mono); letter-spacing: -0.06em; color: var(--accent); }
+.ppd-end h2 { font: 700 1.5rem/1.3 var(--mono); }
+.ppd-end p { line-height: 1.45; color: var(--text-2); }
+.ppd-endkeys { flex: none; display: grid; gap: 10px; padding: 8px 21px max(17px, env(safe-area-inset-bottom, 0px)); }
+
+/* With Reduce Motion, changes crossfade in place. Keys still go down when pressed. */
+@media (prefers-reduced-motion: reduce) {
+  .ppd .fold, .ppd .fold.open { transition: opacity 0.2s linear; }
+  .ppd-row, .ppd-node, .ppd-loop, .ppd-name { transition: none; }
+  .ppd-figs, .ppd-wait, .ppd-slot > :not([data-off]) { transition: opacity 0.2s linear; }
+  .ppd-slot [data-off] { transform: none; }
+  .ppd-keyrow, .ppd-keyrow.away { transform: none; transition: opacity 0.2s; }
+  .ppd-keyrow.away { opacity: 0; }
+  .ppd-sheet, .ppd.sheeted .ppd-sheet { transform: none; opacity: 0; transition: opacity 0.2s; }
+  .ppd.sheeted .ppd-sheet { opacity: 1; }
+}
