@@ -65,12 +65,12 @@ code, pre, .num { font-family: var(--mono); font-variant-ligatures: none; }
 .key:focus-visible { border-radius: 99px; outline-offset: 6px; }
 .key.second { background: var(--pill); color: var(--text); box-shadow: 0 4px 0 var(--well); }
 .key.second:hover { background: #3e3c36; }
-.key.small { min-height: 44px; padding: 8px 20px; font-size: 1rem; box-shadow: 0 3px 0 var(--border); }
+.key.small { min-height: 44px; padding: 8px 20px; font-size: 1rem; white-space: nowrap; box-shadow: 0 3px 0 var(--border); }
 .key.small:active { transform: translateY(3px); box-shadow: 0 0 0 var(--border); }
 
 /* ---- Header and footer, the same on every page. ---- */
 header.site { padding-top: env(safe-area-inset-top, 0px); }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; min-height: 76px; padding-block: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
 .brand b { font: 700 1.375rem/1 var(--mono); font-variant-ligatures: none; color: var(--accent); }
 
@@ -178,8 +178,8 @@ figure figcaption { margin-top: 10px; font-size: 0.9375rem; color: var(--text-2)
   .hero h1 { font-size: clamp(3.75rem, 6.6vw, 5.25rem); }
   .set { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; align-items: start; }
   .set .words { position: sticky; top: 48px; }
-  .shots { grid-template-columns: 1fr 1fr; align-items: start; }
-  .shots.one { grid-template-columns: 1fr; }
+  .set:has(.two) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  .shots.two { grid-template-columns: 1fr 1fr; align-items: start; }
   .watch .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; align-items: center; }
   .facts dl > div { grid-template-columns: 17rem 1fr; }
   .why .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; align-items: center; }
