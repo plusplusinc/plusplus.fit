@@ -8,7 +8,9 @@
 
   <!-- slot: tools -->
 
-  <!-- slot: help -->
+  <url><loc>https://plusplus.fit/help/</loc></url>
+  <url><loc>https://plusplus.fit/support/</loc></url>
+  <url><loc>https://plusplus.fit/terms/</loc></url>
 
   <url><loc>https://plusplus.fit/privacy/</loc></url>
 </urlset>

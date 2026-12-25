@@ -1,0 +1,10 @@
+/* The help page's pictures: pieces of the app's own screens, on the page's own ground. */
+main.page figure { margin: 1.6em 0; max-width: 390px; }
+main.page figure img { width: 100%; }
+/* The list of guides: each a full row, easy to hit with a thumb. */
+.guides ul { list-style: none; padding: 0; }
+.guides li + li { margin-top: 0; }
+.guides li { border-top: 1px solid var(--border); }
+.guides li:last-child { border-bottom: 1px solid var(--border); }
+.guides a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; }
+@media (min-width: 600px) { .guides ul { columns: 2; column-gap: 40px; } .guides li { break-inside: avoid; } }
