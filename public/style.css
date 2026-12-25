@@ -50,6 +50,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 .tab.on { background: var(--bg); color: var(--text); margin-bottom: -1px; }
 .tab b { font: 700 12px var(--mono); color: var(--accent); }
+/* So three tabs fit the narrowest phones. */
+@media (max-width: 359px) { .tab { padding-left: 10px; padding-right: 10px; } }
 a.tab:hover { color: var(--text); }
 a.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .crumbs { padding: 7px 14px; font: 400 12.5px var(--sans); color: var(--text-2); }
