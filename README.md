@@ -48,6 +48,18 @@ The phone and Watch around them are drawn in CSS.
 Check a change with axe (WCAG 2.2 AA) before merging. Both pages pass with no violations at 320, 390,
 768, and 1280 points wide as of 2026-12-25, and nothing scrolls sideways at twice the text size.
 
+## Tools
+
+`public/tools/plate-calculator/` is a calculator for home gyms: every weight someone's gear can make,
+how to load it, and what to buy next. `weights.js` is the math, with no page code in it; `page.js`
+is the page; `suggest.js` runs the slow part in a worker. A setup is saved in the visitor's browser,
+and a shared link carries it after the `#`, which browsers don't send to the site. The math has
+tests, which need Node 22 and nothing installed:
+
+```sh
+node --test
+```
+
 ## Preview
 
 ```sh
