@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home gym plate calculator: every weight your gear can make</title>
+  <meta name="description" content="Enter the bars, plates, dumbbells and kettlebells you own. See every weight you can make, how to load it, where the gaps are, and the one cheap thing to buy next. Free, pounds or kilograms.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201f1d">
+  <link rel="canonical" href="https://plusplus.fit/tools/plate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PlusPlus">
+  <meta property="og:title" content="Home gym plate calculator: every weight your gear can make">
+  <meta property="og:description" content="Enter what you own. See every weight you can make, how to load it, and the one cheap thing to buy next.">
+  <meta property="og:url" content="https://plusplus.fit/tools/plate-calculator/">
+  <meta property="og:image" content="https://plusplus.fit/tools/plate-calculator/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Every weight your home gym can make. Below it, a line of marks for the weights a set makes, with the gaps between them in yellow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home gym plate calculator","url":"https://plusplus.fit/tools/plate-calculator/","description":"Every weight your bars, plates, dumbbells and kettlebells can make, how to load each one, and what to buy next.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"PlusPlus","url":"https://plusplus.fit/"}}</script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools/plate-calculator/page.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><b aria-hidden="true">++</b>PlusPlus</a>
+  <a class="key small" href="/#get">Join the beta</a>
+</div></header>
+<main id="main" class="page wide">
+  <h1>Home gym plate calculator</h1>
+  <p class="lede">Put in the gear you own. See every weight you can make, how to load it, and the one cheap thing to buy next.</p>
+  <noscript><p class="card">This page does its math in your browser, so it needs JavaScript turned on.</p></noscript>
+
+  <div id="tool" hidden>
+    <div class="note" id="note" hidden><p id="note-text"></p><div class="note-keys" id="note-keys"></div></div>
+
+    <div class="both">
+      <section class="gear" aria-labelledby="gear-title">
+        <h2 id="gear-title">Your gear</h2>
+        <div class="choices">
+          <fieldset class="pick"><legend>Units</legend>
+            <label><input type="radio" name="unit" value="lb"><span>lb</span></label>
+            <label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+          </fieldset>
+          <fieldset class="pick" id="jumps"><legend>Biggest jump I want</legend></fieldset>
+        </div>
+
+        <details id="sec-bars">
+          <summary><span>Bars</span> <span class="has num" id="has-bars"></span></summary>
+          <div>
+            <div id="bars"></div>
+            <button type="button" class="add" id="add-bar">Add a bar</button>
+            <p class="fine">Count the collars in the bar’s weight if you count them when you lift.</p>
+          </div>
+        </details>
+
+        <details id="sec-plates">
+          <summary><span>Plates</span> <span class="has num" id="has-plates"></span></summary>
+          <div id="plates"></div>
+        </details>
+
+        <details id="sec-dumbbells">
+          <summary><span>Dumbbells</span> <span class="has num" id="has-dumbbells"></span></summary>
+          <div>
+            <h3>Handles you load with plates</h3>
+            <div id="handles"></div>
+            <button type="button" class="add" id="add-handle">Add handles</button>
+            <h3>Dumbbells that stay one weight</h3>
+            <div class="field">
+              <label for="pairs">Pairs</label>
+              <input id="pairs" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pairs-help pairs-bad">
+              <p class="fine" id="pairs-help">Like 10, 15, 20 or 5-50 by 5.</p>
+              <p class="bad" id="pairs-bad" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="singles">Singles</label>
+              <input id="singles" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="singles-bad">
+              <p class="bad" id="singles-bad" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="dial">Adjustable with a dial or pin</label>
+              <div class="line"><select id="dial"></select><button type="button" class="add" id="add-dial">Add it</button></div>
+              <p class="fine">Adds a pair with every weight its maker lists. Not here? Type its weights in Pairs.</p>
+            </div>
+          </div>
+        </details>
+
+        <details id="sec-kettlebells">
+          <summary><span>Kettlebells</span> <span class="has num" id="has-kettlebells"></span></summary>
+          <div>
+            <div class="field">
+              <label for="bells">Weights</label>
+              <input id="bells" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="bells-help bells-bad">
+              <p class="fine" id="bells-help">Like 25, 35, 53 or 16 kg, 24 kg.</p>
+              <p class="bad" id="bells-bad" role="alert"></p>
+            </div>
+          </div>
+        </details>
+
+        <div class="gear-keys">
+          <button type="button" class="key small" id="share">Share this setup</button>
+          <button type="button" class="key second small" id="clear">Clear all</button>
+        </div>
+        <p class="fine" id="said" role="status"></p>
+        <p id="link-out" hidden><label for="link">Copy this link</label><input id="link" type="text" readonly></p>
+        <p class="fine">Saved in this browser and sent nowhere. A shared link holds the setup itself.</p>
+      </section>
+
+      <section class="makes" aria-labelledby="makes-title">
+        <h2 id="makes-title">What you can make</h2>
+        <p class="sr" id="summary" role="status"></p>
+        <p id="empty" hidden>Add a bar and some plates, or the dumbbells and kettlebells you have.</p>
+        <div id="results">
+          <div class="card buy" id="buy"></div>
+          <fieldset class="pick" id="which"><legend class="sr">Show weights for</legend></fieldset>
+          <p class="big" id="range"></p>
+          <p id="holes"></p>
+          <div id="strip"></div>
+          <div class="ask">
+            <label for="want">Can I make</label>
+            <span class="line"><input id="want" type="text" inputmode="decimal" autocomplete="off"><span class="num" id="want-unit"></span></span>
+            <p id="answer" role="status"></p>
+          </div>
+          <div id="list"></div>
+          <button type="button" class="key second small" id="print">Print this list</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="asked">
+    <h2>Questions</h2>
+    <details><summary>Why do two dumbbells need four of a plate?</summary>
+      <p>A pair has four ends, and each end carries the same plates. With two 10s you can load one dumbbell or a bar. For a matched pair you need four.</p></details>
+    <details><summary>What is a missing step?</summary>
+      <p>Pick the biggest jump you want between weights, say 5 lb. If you can make 65 and then nothing until 95, you are missing 70, 75, 80, 85 and 90. That is five missing steps. Kettlebells get a wider step of 10 lb or 4 kg, because that is how they are made.</p></details>
+    <details><summary>How does it choose what to buy?</summary>
+      <p>It tries common plates, dumbbells and kettlebells, one purchase at a time, up to <span class="num">50 lb</span> or <span class="num">25 kg</span> in all. It counts the steps each one fills between your lightest and heaviest weight, and big holes count for more. Then it picks the lightest purchase that does nearly as well as the best one, because iron is mostly priced by weight. It names a size, never a brand or a shop.</p></details>
+    <details><summary>Which loads does it leave out?</summary>
+      <p>Uneven ones, where one side carries more than the other. It also keeps plates of 35 lb and up off dumbbells, and it shows each weight once, loaded with the biggest plates first.</p></details>
+    <p class="fine out">From <a href="/">PlusPlus</a>, a workout tracker for iPhone and Apple Watch. Did it get your gym wrong? Email <a href="mailto:dave@dav.ec?subject=Plate%20calculator">dave@dav.ec</a>.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/plate-calculator/" aria-current="page">Plate calculator</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+  </ul>
+  <p>PlusPlus, a workout tracker for iPhone and Apple Watch.</p>
+</div></footer>
+<script type="module" src="/tools/plate-calculator/page.js"></script>
+</body>
+</html>

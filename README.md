@@ -31,6 +31,18 @@ not announced, and the Markdown headings in `Privacy.md` are marked as headings.
 the highlighted line are visual only. Check a change with axe (WCAG 2.2 AA) before merging; both
 pages pass with no violations as of 2026-11-12.
 
+## Tools
+
+`public/tools/plate-calculator/` is a calculator for home gyms: every weight someone's gear can make,
+how to load it, and what to buy next. `weights.js` is the math, with no page code in it; `page.js`
+is the page; `suggest.js` runs the slow part in a worker. A setup is saved in the visitor's browser,
+and a shared link carries it after the `#`, which browsers don't send to the site. The math has
+tests, which need Node 22 and nothing installed:
+
+```sh
+node --test
+```
+
 ## Preview
 
 ```sh
