@@ -1,16 +1,19 @@
-// The tabs switch files in place, and the address follows the file. Each file
-// also has its own page, so a tab is an ordinary link without this script.
+// The tabs switch between the files this page holds in place, and the address
+// follows the file. Each file also has its own page, so the tab of a file the page
+// doesn't hold, or any tab without this script, is an ordinary link.
 // A click, a tap or the arrow keys put the caret somewhere else in the file;
 // nothing can be typed.
 (function () {
   var files = {
     swift: { name: 'PlusPlus.swift', lang: 'Swift', line: 14, col: 5, title: 'PlusPlus (++): a workout tracker for incrementing yourself' },
-    privacy: { name: 'Privacy.md', lang: 'Markdown', line: 0, col: 0, title: 'Privacy: PlusPlus (++)' }
+    privacy: { name: 'Privacy.md', lang: 'Markdown', line: 0, col: 0, title: 'Privacy: PlusPlus (++)' },
+    support: { name: 'Support.md', lang: 'Markdown', line: 0, col: 0, title: 'Support: PlusPlus (++)' }
   };
-  var tabs = [].slice.call(document.querySelectorAll('.tab')), current;
+  var tabs = [].slice.call(document.querySelectorAll('.tab')).filter(function (t) {
+    return document.getElementById('pane-' + t.dataset.tab);
+  }), current;
   tabs.forEach(function (t) {
     var f = files[t.dataset.tab];
-    f.url = t.href;
     f.pane = document.getElementById('pane-' + t.dataset.tab);
     f.rows = [].slice.call(f.pane.children);
     // The caret sits beside the list, in main, since a list may hold only its items.
@@ -55,11 +58,11 @@
     current = id;
     var f = files[id];
     tabs.forEach(function (t) {
-      var on = t.dataset.tab === id;
+      var on = t.dataset.tab === id, tf = files[t.dataset.tab];
+      tf.pane.hidden = tf.caret.hidden = !on;
       t.classList.toggle('on', on);
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
-    Object.keys(files).forEach(function (k) { files[k].pane.hidden = files[k].caret.hidden = k !== id; });
     document.getElementById('crumb').textContent = f.name;
     document.getElementById('lang').textContent = f.lang;
     document.title = f.title;
@@ -68,7 +71,8 @@
 
   function fromAddress() {
     function bare(u) { return u.split('#')[0].replace(/\/$/, ''); }
-    show(bare(location.href) === bare(files.privacy.url) ? 'privacy' : 'swift');
+    var here = tabs.filter(function (t) { return bare(t.href) === bare(location.href); })[0];
+    show((here || tabs[0]).dataset.tab);
   }
 
   tabs.forEach(function (t) {
@@ -94,8 +98,8 @@
     return before.toString().length;
   }
 
-  Object.keys(files).forEach(function (id) {
-    var f = files[id];
+  tabs.forEach(function (t) {
+    var f = files[t.dataset.tab];
     f.pane.addEventListener('click', function (e) {
       if (e.target.closest('a') || !getSelection().isCollapsed) return;
       var row = e.target.closest('li'); if (!row) return;
