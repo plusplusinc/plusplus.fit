@@ -46,8 +46,7 @@ assets. The domain's DNS is a Cloudflare zone.
   and plain `http://` redirects to `https://` (the zone's Always Use HTTPS setting).
 - A push to `main` deploys: the Worker is connected to this repo under Workers Builds, with no
   build command and `npx wrangler deploy` as the deploy command. Pull requests get a preview build.
-- The domain is registered through Vercel, which renews it; its nameservers there are set to
-  Cloudflare's.
+- The domain is registered with Cloudflare too, which renews it.
 
 To deploy by hand:
 
